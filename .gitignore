@@ -1,6 +1,10 @@
 node_modules/
 build/
 dist/
+dist-offline/
+release/*
+!release/SpinWheel-Windows-Offline.zip
+.aistudio/
 coverage/
 .DS_Store
 *.log

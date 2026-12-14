@@ -5,7 +5,10 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const isOffline = process.env.OFFLINE_BUILD === 'true';
+
   return {
+    base: isOffline ? './' : undefined,
     plugins: [
       react(),
       tailwindcss(),
@@ -19,7 +22,7 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(__dirname, isOffline ? 'dist-offline' : 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
@@ -28,6 +31,21 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: isOffline
+      ? {
+          outDir: 'dist-offline',
+          emptyOutDir: true,
+          cssCodeSplit: false,
+          assetsInlineLimit: 100_000_000,
+          rolldownOptions: {
+            output: {
+              format: 'iife' as const,
+              codeSplitting: false,
+              name: 'SpinWheelApp',
+            },
+          },
+        }
+      : undefined,
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -120,12 +120,31 @@ export function EntriesPanel({
   const handleCopyResults = async () => {
     if (history.length === 0) return;
     const text = history.map((h, i) => `${i + 1}. ${h.text}`).join('\n');
+    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      // Fallback for file:// or restricted clipboard contexts
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      textarea.style.pointerEvents = 'none';
+      document.body.appendChild(textarea);
+      try {
+        textarea.select();
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+    if (copied) {
       setCopiedResults(true);
       setTimeout(() => setCopiedResults(false), 1800);
-    } catch {
-      // Clipboard may be unavailable in restricted contexts
     }
   };
 

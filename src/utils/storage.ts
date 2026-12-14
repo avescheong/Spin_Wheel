@@ -10,6 +10,14 @@ const STORAGE_KEYS = {
   MUTED: 'spinwheel:muted:v1',
 } as const;
 
+function safeGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
 function safeParse<T>(raw: string | null): T | null {
   if (!raw) return null;
   try {
@@ -20,7 +28,7 @@ function safeParse<T>(raw: string | null): T | null {
 }
 
 export function loadEntries(): WheelEntry[] {
-  const parsed = safeParse<WheelEntry[]>(localStorage.getItem(STORAGE_KEYS.ENTRIES));
+  const parsed = safeParse<WheelEntry[]>(safeGet(STORAGE_KEYS.ENTRIES));
   if (Array.isArray(parsed)) {
     return parsed.map((item, idx) => ({
       id: typeof item.id === 'string' && item.id ? item.id : `entry-${idx}`,
@@ -42,7 +50,7 @@ export function saveEntries(entries: WheelEntry[]): void {
 }
 
 export function loadSettings(): WheelSettings {
-  const parsed = safeParse<Partial<WheelSettings>>(localStorage.getItem(STORAGE_KEYS.SETTINGS));
+  const parsed = safeParse<Partial<WheelSettings>>(safeGet(STORAGE_KEYS.SETTINGS));
   if (!parsed || typeof parsed !== 'object') {
     return DEFAULT_SETTINGS;
   }
@@ -64,7 +72,7 @@ export function saveSettings(settings: WheelSettings): void {
 }
 
 export function loadHistory(): WinnerRecord[] {
-  const parsed = safeParse<WinnerRecord[]>(localStorage.getItem(STORAGE_KEYS.HISTORY));
+  const parsed = safeParse<WinnerRecord[]>(safeGet(STORAGE_KEYS.HISTORY));
   return Array.isArray(parsed) ? parsed : [];
 }
 
@@ -77,7 +85,7 @@ export function saveHistory(history: WinnerRecord[]): void {
 }
 
 export function loadSavedWheels(): SavedWheel[] {
-  const parsed = safeParse<SavedWheel[]>(localStorage.getItem(STORAGE_KEYS.SAVED_WHEELS));
+  const parsed = safeParse<SavedWheel[]>(safeGet(STORAGE_KEYS.SAVED_WHEELS));
   return Array.isArray(parsed) ? parsed : [];
 }
 
@@ -90,7 +98,7 @@ export function saveSavedWheels(wheels: SavedWheel[]): void {
 }
 
 export function loadTheme(): 'light' | 'dark' {
-  const stored = localStorage.getItem(STORAGE_KEYS.THEME);
+  const stored = safeGet(STORAGE_KEYS.THEME);
   if (stored === 'dark' || stored === 'light') return stored;
   return 'light';
 }
@@ -104,11 +112,7 @@ export function saveTheme(theme: 'light' | 'dark'): void {
 }
 
 export function loadMuted(): boolean {
-  try {
-    return localStorage.getItem(STORAGE_KEYS.MUTED) === 'true';
-  } catch {
-    return false;
-  }
+  return safeGet(STORAGE_KEYS.MUTED) === 'true';
 }
 
 export function saveMuted(muted: boolean): void {
