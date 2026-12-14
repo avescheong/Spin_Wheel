@@ -9,7 +9,8 @@
     "build:offline": "node scripts/pack-offline-windows.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/utils/wheelMath.test.ts src/utils/elimination.test.ts src/utils/sound.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

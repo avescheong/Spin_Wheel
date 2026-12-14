@@ -7,5 +7,7 @@
 Interactive classroom wheel tool for live youth workshops.
 
 ## Links
+- **Live App:** [avescheong.github.io/Spin_Wheel](https://avescheong.github.io/Spin_Wheel/)
+- **Offline Windows Build:** Download [release/SpinWheel-Windows-Offline.zip](release/SpinWheel-Windows-Offline.zip) or build locally with `npm run build:offline`
 - **Ecosystem Hub:** [avescheong.github.io/GitHub_Aves_Cheong](https://avescheong.github.io/GitHub_Aves_Cheong/)
 - **All Repositories:** [github.com/avescheong](https://github.com/avescheong?tab=repositories)

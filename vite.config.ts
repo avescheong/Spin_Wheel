@@ -8,7 +8,7 @@ export default defineConfig(() => {
   const isOffline = process.env.OFFLINE_BUILD === 'true';
 
   return {
-    base: isOffline ? './' : undefined,
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
